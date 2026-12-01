@@ -134,7 +134,7 @@ def main():
     )
     parser.add_argument(
         "--output",
-        default="/gpfs/projects/ehpc399/lena/HitPF_onnx/onnx_scripts/output/energy_correction_paper.onnx",
+        default="output/energy_correction_paper.onnx",
         help="Output ONNX file",
     )
     parser.add_argument(

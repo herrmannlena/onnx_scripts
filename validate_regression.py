@@ -208,13 +208,13 @@ def main():
 
     parser.add_argument(
         "--neutral-onnx",
-        default="/home/lherrman/onnx_regression/output/regression_ild_neutral.onnx",
+        default="output/regression_ild_neutral.onnx",
         help="Path to neutral ONNX model",
     )
 
     parser.add_argument(
         "--charged-onnx",
-        default="/home/lherrman/onnx_regression/output/regression_ild_charged_pid.onnx",
+        default="output/regression_ild_charged_pid.onnx",
         help="Path to charged PID ONNX model",
     )
 

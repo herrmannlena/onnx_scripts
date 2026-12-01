@@ -2,7 +2,7 @@ import argparse
 import torch
 import os
 import sys
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../MLPF_development/mlpf/')))
+#sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../MLPF_development/mlpf/')))
 
 #Temporary fix!######
 from onnxscript.function_libs.torch_lib.ops import nn as _nn
@@ -26,8 +26,8 @@ _nn._aten_gelu_approximate_none = _gelu_none_fix
 
 ##################################################################################
 
-from src.models.GATr.Gatr_pf_e_noise_onnx import ExampleWrapper as GravnetModel
-#from src.models.GATr.Gatr_andrea import ExampleWrapper as GravnetModel
+#from src.models.GATr.Gatr_pf_e_noise_onnx import ExampleWrapper as GravnetModel
+from src.models.Gatr_pf_e_noise_onnx import ExampleWrapper as GravnetModel
 
 parser = argparse.ArgumentParser()
 #parser arguments

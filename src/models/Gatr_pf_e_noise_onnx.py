@@ -3,10 +3,7 @@ from os import path
 import sys
 #os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
-# sys.path.append(
-#     path.abspath("/afs/cern.ch/work/m/mgarciam/private/geometric-algebra-transformer/")
-# )
-# sys.path.append(path.abspath("/mnt/proj3/dd-23-91/cern/geometric-algebra-transformer/"))
+
 from time import time
 #from gatr import GATr, SelfAttentionConfig, MLPConfig
 #from gatr.interface import embed_point, extract_scalar, extract_point, embed_scalar
@@ -61,6 +58,8 @@ from torch.optim.lr_scheduler import CosineAnnealingLR
 #from src.utils.nn.tools import log_losses_wandb
 import torch.nn.functional as F
 
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ADD_FILES_DIR = os.path.join(REPO_ROOT, "add_files")
 
 
 
@@ -156,11 +155,11 @@ class ExampleWrapper(L.LightningModule):
     
     def load_basis(self):
 
-        filename = "/home/lherrman/onnx_regression/add_files/geometric_product.pt"
+        filename = os.path.join(ADD_FILES_DIR, "geometric_product.pt")
         sparse_basis = torch.load(filename).to(torch.float32)
         basis = sparse_basis.to_dense()
         self.basis_gp = basis #.to(device="cuda")
-        filename = "/home/lherrman/onnx_regression/add_files/outer_product.pt"
+        filename = os.path.join(ADD_FILES_DIR, "outer_product.pt")
         sparse_basis_outer = torch.load(filename).to(torch.float32)
         sparse_basis_outer = sparse_basis_outer.to_dense()
         self.basis_outer = sparse_basis_outer #.to(device="cuda")
